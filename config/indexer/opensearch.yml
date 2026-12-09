@@ -1,0 +1,27 @@
+network.host: "0.0.0.0"
+node.name: "wazuh-indexer"
+path.data: /var/lib/wazuh-indexer
+path.logs: /var/log/wazuh-indexer
+discovery.type: single-node
+http.port: 9200
+compatibility.override_main_response_version: true
+
+# TLS : certificats générés par scripts/installer-et-demarrer.sh
+plugins.security.ssl.http.enabled: true
+plugins.security.ssl.http.pemcert_filepath: /usr/share/wazuh-indexer/certs/wazuh-indexer.pem
+plugins.security.ssl.http.pemkey_filepath: /usr/share/wazuh-indexer/certs/wazuh-indexer.key
+plugins.security.ssl.http.pemtrustedcas_filepath: /usr/share/wazuh-indexer/certs/root-ca.pem
+plugins.security.ssl.transport.pemcert_filepath: /usr/share/wazuh-indexer/certs/wazuh-indexer.pem
+plugins.security.ssl.transport.pemkey_filepath: /usr/share/wazuh-indexer/certs/wazuh-indexer.key
+plugins.security.ssl.transport.pemtrustedcas_filepath: /usr/share/wazuh-indexer/certs/root-ca.pem
+plugins.security.ssl.transport.enforce_hostname_verification: false
+
+# Ces noms doivent être identiques aux sujets des certificats (ordre RFC2253)
+plugins.security.nodes_dn:
+  - "CN=wazuh-indexer,O=Sujet13,C=MA"
+
+# Au premier démarrage, crée l'index de sécurité depuis internal_users.yml
+plugins.security.allow_default_init_securityindex: true
+plugins.security.restapi.roles_enabled:
+  - "all_access"
+cluster.routing.allocation.disk.threshold_enabled: false

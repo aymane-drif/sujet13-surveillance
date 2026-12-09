@@ -1,0 +1,113 @@
+# Sujet 13 - Surveillance et détection des incidents de sécurité Cloud
+# 7 conteneurs, 2 réseaux. Le manager Wazuh est le seul conteneur sur les deux réseaux.
+name: sujet13
+
+services:
+
+  # Stocke les alertes (moteur OpenSearch)
+  wazuh-indexer:
+    image: wazuh/wazuh-indexer:4.9.2
+    hostname: wazuh-indexer
+    environment:
+      - OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    volumes:
+      - ./config/indexer/opensearch.yml:/usr/share/wazuh-indexer/opensearch.yml
+      - ./config/indexer/internal_users.yml:/usr/share/wazuh-indexer/opensearch-security/internal_users.yml
+      - ./certs/root-ca.pem:/usr/share/wazuh-indexer/certs/root-ca.pem
+      - ./certs/wazuh-indexer.pem:/usr/share/wazuh-indexer/certs/wazuh-indexer.pem
+      - ./certs/wazuh-indexer.key:/usr/share/wazuh-indexer/certs/wazuh-indexer.key
+    ports:
+      - "127.0.0.1:9200:9200"
+    networks: [reseau-wazuh]
+
+  # Reçoit les journaux des agents et applique les règles
+  wazuh-manager:
+    image: wazuh/wazuh-manager:4.9.2
+    hostname: wazuh-manager
+    environment:
+      - INDEXER_URL=https://wazuh-indexer:9200
+      - INDEXER_USERNAME=admin
+      - INDEXER_PASSWORD=${INDEXER_PASSWORD}
+      - FILEBEAT_SSL_VERIFICATION_MODE=full
+      - SSL_CERTIFICATE_AUTHORITIES=/etc/ssl/root-ca.pem
+      - SSL_CERTIFICATE=/etc/ssl/filebeat.pem
+      - SSL_KEY=/etc/ssl/filebeat.key
+      - API_USERNAME=wazuh-wui
+      - API_PASSWORD=${API_PASSWORD}
+    volumes:
+      # Copié dans /var/ossec/etc au démarrage : ossec.conf, décodeur et règles du projet
+      - ./config/manager:/wazuh-config-mount/etc:ro
+      - ./certs/root-ca.pem:/etc/ssl/root-ca.pem
+      - ./certs/wazuh-manager.pem:/etc/ssl/filebeat.pem
+      - ./certs/wazuh-manager.key:/etc/ssl/filebeat.key
+    networks: [reseau-hotes, reseau-wazuh]
+    depends_on: [wazuh-indexer]
+
+  # Console Wazuh, accessible sur https://localhost:8443
+  wazuh-dashboard:
+    image: wazuh/wazuh-dashboard:4.9.2
+    hostname: wazuh-dashboard
+    environment:
+      - DASHBOARD_USERNAME=kibanaserver
+      - DASHBOARD_PASSWORD=${DASHBOARD_PASSWORD}
+      - WAZUH_API_URL=https://wazuh-manager
+      - API_USERNAME=wazuh-wui
+      - API_PASSWORD=${API_PASSWORD}
+    volumes:
+      - ./config/dashboard/opensearch_dashboards.yml:/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml
+      - ./certs/root-ca.pem:/usr/share/wazuh-dashboard/certs/root-ca.pem
+      - ./certs/wazuh-dashboard.pem:/usr/share/wazuh-dashboard/certs/dashboard.pem
+      - ./certs/wazuh-dashboard.key:/usr/share/wazuh-dashboard/certs/dashboard-key.pem
+    ports:
+      - "127.0.0.1:8443:5601"
+    networks: [reseau-wazuh]
+    depends_on: [wazuh-indexer, wazuh-manager]
+
+  # Tableau de bord et règle d'alerte, accessible sur http://localhost:3000
+  grafana:
+    image: grafana/grafana:11.3.0
+    hostname: grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
+      - GF_INSTALL_PLUGINS=grafana-opensearch-datasource
+      - INDEXER_PASSWORD=${INDEXER_PASSWORD}
+    volumes:
+      - ./config/grafana:/etc/grafana/provisioning:ro
+      - ./certs/root-ca.pem:/etc/grafana/root-ca.pem:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [reseau-wazuh]
+    depends_on: [wazuh-indexer]
+
+  # Hôte Linux surveillé, cible SSH
+  hote-1:
+    build: ./hotes
+    hostname: hote-1
+    networks: [reseau-hotes]
+    depends_on: [wazuh-manager]
+
+  # Hôte Linux surveillé, porte l'application métier
+  hote-2:
+    build: ./hotes
+    hostname: hote-2
+    networks: [reseau-hotes]
+    depends_on: [wazuh-manager]
+
+  # Lance les trois scénarios
+  attaquant:
+    build: ./hotes
+    hostname: attaquant
+    volumes:
+      - ./scenarios:/scenarios:ro
+    networks: [reseau-hotes]
+    depends_on: [wazuh-manager]
+
+networks:
+  # Réseau des hôtes surveillés : fermé (pas d'Internet, pas d'accès à la pile Wazuh)
+  reseau-hotes:
+    internal: true
+  # Réseau de la pile Wazuh : seuls ses ports publiés sur 127.0.0.1 sont joignables
+  reseau-wazuh:

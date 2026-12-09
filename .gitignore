@@ -1,0 +1,4 @@
+# Fichiers secrets, générés par scripts/installer-et-demarrer.sh
+.env
+certs/
+config/indexer/internal_users.yml

@@ -1,0 +1,19 @@
+# Source de données Grafana : les alertes Wazuh stockées dans l'indexeur
+apiVersion: 1
+datasources:
+  - name: Alertes Wazuh
+    uid: wazuh
+    type: grafana-opensearch-datasource
+    url: https://wazuh-indexer:9200
+    basicAuth: true
+    basicAuthUser: admin
+    isDefault: true
+    jsonData:
+      database: "wazuh-alerts-*"
+      timeField: "timestamp"
+      flavor: "opensearch"
+      version: "2.13.0"
+      tlsAuthWithCACert: true
+    secureJsonData:
+      basicAuthPassword: ${INDEXER_PASSWORD}
+      tlsCACert: $__file{/etc/grafana/root-ca.pem}
