@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" font-family="Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="fleche-rouge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c62828"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="680" fill="#fff"/>
+  <text x="500" y="24" text-anchor="middle" font-size="18" font-weight="bold">Architecture de la plateforme de surveillance (Docker Compose)</text>
+
+  <!-- Poste de l'utilisateur -->
+  <rect x="380" y="40" width="240" height="46" rx="6" fill="#eceff1" stroke="#455a64"/>
+  <text x="500" y="61" text-anchor="middle" font-weight="bold">Poste Windows</text>
+  <text x="500" y="78" text-anchor="middle" font-size="12">navigateur, ports sur 127.0.0.1</text>
+
+  <!-- Réseau de la pile Wazuh -->
+  <rect x="20" y="120" width="470" height="490" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-dasharray="8 4"/>
+  <text x="35" y="142" font-weight="bold" fill="#1565c0">reseau-wazuh (pile de surveillance)</text>
+
+  <!-- Réseau des hôtes surveillés -->
+  <rect x="510" y="120" width="470" height="490" rx="8" fill="#fff3e0" stroke="#e65100" stroke-dasharray="8 4"/>
+  <text x="525" y="142" font-weight="bold" fill="#e65100">reseau-hotes (internal: true, sans Internet)</text>
+
+  <!-- Conteneurs de la pile -->
+  <rect x="50" y="170" width="190" height="60" rx="6" fill="#fff" stroke="#1565c0"/>
+  <text x="145" y="196" text-anchor="middle" font-weight="bold">wazuh-dashboard</text>
+  <text x="145" y="215" text-anchor="middle" font-size="12">console Wazuh</text>
+
+  <rect x="270" y="170" width="190" height="60" rx="6" fill="#fff" stroke="#1565c0"/>
+  <text x="365" y="196" text-anchor="middle" font-weight="bold">grafana</text>
+  <text x="365" y="215" text-anchor="middle" font-size="12">tableau de bord + règle d'alerte</text>
+
+  <rect x="50" y="500" width="190" height="60" rx="6" fill="#fff" stroke="#1565c0"/>
+  <text x="145" y="526" text-anchor="middle" font-weight="bold">wazuh-indexer</text>
+  <text x="145" y="545" text-anchor="middle" font-size="12">stocke les alertes</text>
+
+  <!-- Manager, sur les deux réseaux -->
+  <rect x="400" y="340" width="200" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="500" y="368" text-anchor="middle" font-weight="bold">wazuh-manager</text>
+  <text x="500" y="386" text-anchor="middle" font-size="12">décodeurs + règles</text>
+  <text x="500" y="401" text-anchor="middle" font-size="12">seul sur les 2 réseaux</text>
+
+  <!-- Hôtes surveillés -->
+  <rect x="720" y="170" width="200" height="60" rx="6" fill="#fff" stroke="#e65100"/>
+  <text x="820" y="196" text-anchor="middle" font-weight="bold">hote-1</text>
+  <text x="820" y="215" text-anchor="middle" font-size="12">SSH + agent Wazuh</text>
+
+  <rect x="720" y="345" width="200" height="60" rx="6" fill="#fff" stroke="#e65100"/>
+  <text x="820" y="371" text-anchor="middle" font-weight="bold">hote-2</text>
+  <text x="820" y="390" text-anchor="middle" font-size="12">appli dossiers + agent Wazuh</text>
+
+  <rect x="720" y="500" width="200" height="60" rx="6" fill="#fff" stroke="#c62828"/>
+  <text x="820" y="526" text-anchor="middle" font-weight="bold">attaquant</text>
+  <text x="820" y="545" text-anchor="middle" font-size="12">scénarios + agent Wazuh</text>
+
+  <!-- Flux d'administration -->
+  <line x1="440" y1="86" x2="170" y2="168" stroke="#333" marker-end="url(#fleche)"/>
+  <text x="250" y="112" font-size="12">HTTPS 8443</text>
+  <line x1="520" y1="86" x2="390" y2="168" stroke="#333" marker-end="url(#fleche)"/>
+  <text x="470" y="112" font-size="12">HTTP 3000</text>
+
+  <line x1="120" y1="230" x2="120" y2="498" stroke="#333" marker-end="url(#fleche)"/>
+  <text x="60" y="300" font-size="12">9200 TLS</text>
+  <line x1="340" y1="230" x2="210" y2="498" stroke="#333" marker-end="url(#fleche)"/>
+  <text x="290" y="300" font-size="12">9200 TLS</text>
+  <line x1="200" y1="230" x2="420" y2="338" stroke="#333" marker-end="url(#fleche)"/>
+  <text x="215" y="268" font-size="12">API 55000</text>
+  <line x1="410" y1="400" x2="242" y2="510" stroke="#333" marker-end="url(#fleche)"/>
+  <text x="260" y="440" font-size="12">alertes (Filebeat, TLS)</text>
+
+  <!-- Agents vers le manager -->
+  <line x1="718" y1="210" x2="590" y2="338" stroke="#2e7d32" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="718" y1="375" x2="602" y2="375" stroke="#2e7d32" stroke-width="2" marker-end="url(#fleche)"/>
+  <line x1="718" y1="520" x2="590" y2="412" stroke="#2e7d32" stroke-width="2" marker-end="url(#fleche)"/>
+  <text x="612" y="350" font-size="12" fill="#2e7d32">journaux</text>
+  <text x="612" y="364" font-size="12" fill="#2e7d32">1514/1515</text>
+
+  <!-- Attaques -->
+  <path d="M922,520 L955,520 L955,200 L922,200" fill="none" stroke="#c62828" stroke-dasharray="6 4" marker-end="url(#fleche-rouge)"/>
+  <text x="940" y="250" font-size="12" fill="#c62828" transform="rotate(90 940 250)">SSH 22 (scénarios 1 et 3)</text>
+  <line x1="820" y1="498" x2="820" y2="407" stroke="#c62828" stroke-dasharray="6 4" marker-end="url(#fleche-rouge)"/>
+  <text x="828" y="460" font-size="12" fill="#c62828">HTTP 8080 (scénario 2)</text>
+
+  <!-- Légende -->
+  <text x="20" y="640" font-size="13">Vert : journaux envoyés par les agents.  Rouge pointillé : attaques jouées par le conteneur attaquant.</text>
+  <text x="20" y="660" font-size="13">Les hôtes ne voient que le manager. Ils n'ont accès ni à l'indexeur, ni à la console, ni à Internet.</text>
+</svg>

@@ -96,6 +96,7 @@ jouer() {
 # ----------------------------------------------------------------------
 echo "Lancement des trois scénarios de test"
 verifier_docker
+charger_env
 manager true 2>/dev/null || erreur "La plateforme n'est pas démarrée." "Lancez d'abord installer-et-demarrer.bat."
 mkdir -p preuves
 echo "Scénario | Titre | Attendu | Mesuré" > preuves/resultats.txt
@@ -117,6 +118,27 @@ nos_regles remettre
 jouer 2b "énumération sur hote-2, AVEC nos règles" 2-enumeration.sh alerte preuves/scenario-2-avec-regles.txt
 
 jouer 3 "un administrateur se trompe 3 fois de mot de passe" 3-erreurs-admin.sh silence preuves/scenario-3.txt
+
+etape "Vérification de la sécurité (preuves/securite.txt)"
+{
+  echo "Vérification de la sécurité : $(date '+%Y-%m-%d %H:%M:%S')"
+  echo
+  echo "Depuis le conteneur attaquant (réseau des hôtes) :"
+  docker compose exec -T attaquant bash -c '
+    teste() {
+      if timeout 3 bash -c "</dev/tcp/$1/$2" 2>/dev/null; then echo "  $1 port $2 : joignable"
+      else echo "  $1 port $2 : injoignable"; fi
+    }
+    teste wazuh-manager 1514
+    teste wazuh-indexer 9200
+    teste wazuh-dashboard 5601
+    teste grafana 3000
+    if timeout 5 curl -s -o /dev/null https://deb.debian.org; then echo "  Internet : joignable"
+    else echo "  Internet : injoignable"; fi'
+  echo
+  echo "Indexeur, mauvais mot de passe    : code HTTP $(curl -sk -o /dev/null -w '%{http_code}' -u admin:mauvais https://localhost:9200)"
+  echo "Indexeur, mot de passe de .env    : code HTTP $(curl -sk -o /dev/null -w '%{http_code}' -u "admin:$INDEXER_PASSWORD" https://localhost:9200)"
+} | tee preuves/securite.txt
 
 etape "Résumé (preuves/resultats.txt)"
 cat preuves/resultats.txt
