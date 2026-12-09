@@ -1,0 +1,11 @@
+Vérification de la sécurité : 2026-12-09 01:39:02
+
+Depuis le conteneur attaquant (réseau des hôtes) :
+  wazuh-manager port 1514 : joignable
+  wazuh-indexer port 9200 : injoignable
+  wazuh-dashboard port 5601 : injoignable
+  grafana port 3000 : injoignable
+  Internet : injoignable
+
+Indexeur, mauvais mot de passe    : code HTTP 401
+Indexeur, mot de passe de .env    : code HTTP 200

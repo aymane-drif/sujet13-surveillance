@@ -127,7 +127,7 @@ Mesure faite depuis le conteneur attaquant (`preuves/securite.txt`) :
 wazuh-manager port 1514 : joignable
 wazuh-indexer port 9200 : injoignable
 Internet : injoignable
-Indexeur, mauvais mot de passe : code HTTP 401
+Indexeur, mauvais mot de passe    : code HTTP 401
 ```
 
 Un hôte compromis peut donc seulement envoyer des journaux. Il ne peut ni lire ni effacer les alertes.
@@ -157,8 +157,8 @@ Une alerte grave est une alerte de niveau 10 ou plus.
 L'attaquant essaie 12 mots de passe pour `root` sur `hote-1`.
 
 ```
-01:11:37  root / 123456  -> refusé
-01:12:12  root / motdepasse  -> refusé
+01:34:54  root / 123456  -> refusé
+01:35:28  root / motdepasse  -> refusé
       1 règle 5763 (niveau 10) : sshd: brute force trying to get access to the system.
 Résultat : alerte grave reçue 1 s après la fin de l'attaque
 ```
@@ -198,8 +198,8 @@ Résultat : alerte grave reçue 1 s après la fin de l'attaque
 L'administrateur se trompe trois fois, puis se connecte.
 
 ```
-01:15:00  admin / Admin2026  -> refusé
-01:15:06  admin / Admin.2026  -> connexion réussie
+01:38:13  admin / Admin2026  -> refusé
+01:38:21  admin / Admin.2026  -> connexion réussie
 Résultat : aucune alerte grave en 30 s
 ```
 
