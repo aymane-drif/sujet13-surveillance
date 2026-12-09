@@ -1,0 +1,21 @@
+<!--
+  Règles de l'application dossiers (hote-2).
+  Aucune règle livrée avec Wazuh ne couvre cette application.
+-->
+<group name="dossiers,">
+
+  <!-- Règle de base : un accès refusé à un dossier (niveau 3, information) -->
+  <rule id="100100" level="3">
+    <decoded_as>dossiers</decoded_as>
+    <field name="statut">^403$</field>
+    <description>Dossiers : accès refusé à un dossier pour $(utilisateur)</description>
+  </rule>
+
+  <!-- Corrélation : 10 refus pour le même utilisateur en moins de 60 secondes -->
+  <rule id="100101" level="10" frequency="10" timeframe="60">
+    <if_matched_sid>100100</if_matched_sid>
+    <same_field>utilisateur</same_field>
+    <description>Dossiers : énumération de dossiers par le compte $(utilisateur)</description>
+  </rule>
+
+</group>

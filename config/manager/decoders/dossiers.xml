@@ -1,0 +1,9 @@
+<!--
+  Décodeur de l'application dossiers (hote-2).
+  Reconnaît les lignes qui commencent par "dossiers: "
+  et découpe le JSON qui suit en champs : utilisateur, dossier, statut, ip.
+-->
+<decoder name="dossiers">
+  <prematch>^dossiers: </prematch>
+  <plugin_decoder offset="after_prematch">JSON_Decoder</plugin_decoder>
+</decoder>

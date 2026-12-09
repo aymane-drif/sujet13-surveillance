@@ -1,0 +1,42 @@
+Scénario 2b : énumération sur hote-2, AVEC nos règles
+Début : 2026-12-09 01:14:41
+
+--- Attaque, lancée depuis le conteneur attaquant ---
+01:14:42  GET /dossiers/1  -> 200
+01:14:42  GET /dossiers/2  -> 200
+01:14:42  GET /dossiers/3  -> 200
+01:14:42  GET /dossiers/4  -> 403
+01:14:42  GET /dossiers/5  -> 403
+01:14:42  GET /dossiers/6  -> 403
+01:14:42  GET /dossiers/7  -> 403
+01:14:42  GET /dossiers/8  -> 403
+01:14:42  GET /dossiers/9  -> 403
+01:14:42  GET /dossiers/10  -> 403
+01:14:42  GET /dossiers/11  -> 403
+01:14:42  GET /dossiers/12  -> 403
+01:14:42  GET /dossiers/13  -> 403
+01:14:42  GET /dossiers/14  -> 403
+01:14:42  GET /dossiers/15  -> 403
+01:14:42  GET /dossiers/16  -> 403
+01:14:42  GET /dossiers/17  -> 403
+01:14:42  GET /dossiers/18  -> 403
+01:14:42  GET /dossiers/19  -> 403
+01:14:42  GET /dossiers/20  -> 403
+01:14:42  GET /dossiers/21  -> 403
+01:14:42  GET /dossiers/22  -> 403
+01:14:42  GET /dossiers/23  -> 403
+01:14:42  GET /dossiers/24  -> 403
+01:14:42  GET /dossiers/25  -> 403
+01:14:42  GET /dossiers/26  -> 403
+01:14:42  GET /dossiers/27  -> 403
+01:14:42  GET /dossiers/28  -> 403
+01:14:42  GET /dossiers/29  -> 403
+01:14:42  GET /dossiers/30  -> 403
+
+Fin de l'attaque : 2026-12-09 01:14:43
+
+--- Alertes écrites par Wazuh pendant le scénario (alerts.json) ---
+     25 règle 100100 (niveau 3) : Dossiers : accès refusé à un dossier pour employe
+      2 règle 100101 (niveau 10) : Dossiers : énumération de dossiers par le compte employe
+
+Résultat : alerte grave reçue 1 s après la fin de l'attaque

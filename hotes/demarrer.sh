@@ -3,6 +3,9 @@
 
 rsyslogd
 /usr/sbin/sshd
+if [ "$APPLI" = "oui" ]; then
+  python3 /opt/appli.py &
+fi
 /var/ossec/bin/wazuh-control start
 
 # Garde le conteneur en vie et affiche le journal de l'agent (docker compose logs)

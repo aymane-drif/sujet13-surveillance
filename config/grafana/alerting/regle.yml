@@ -1,0 +1,41 @@
+# Règle d'alerte Grafana : passe en "Alerting" dès qu'une alerte Wazuh
+# de niveau 10 ou plus a été stockée dans les 5 dernières minutes.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: incidents
+    folder: Sujet 13
+    interval: 30s
+    rules:
+      - uid: incident-securite
+        title: Incident de sécurité (niveau 10 ou plus)
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: Wazuh a détecté un incident de sécurité. Voir la console Wazuh.
+        data:
+          # A : nombre d'alertes de niveau >= 10 sur les 5 dernières minutes
+          - refId: A
+            datasourceUid: wazuh
+            relativeTimeRange: { from: 300, to: 0 }
+            model:
+              refId: A
+              query: "rule.level:>=10"
+              queryType: lucene
+              timeField: timestamp
+              metrics: [{ id: "1", type: count }]
+              bucketAggs: [{ id: "2", type: date_histogram, field: timestamp, settings: { interval: "1m" } }]
+          # B : somme sur la période
+          - refId: B
+            datasourceUid: __expr__
+            model: { refId: B, type: reduce, expression: A, reducer: sum }
+          # C : alerte si la somme est supérieure à 0
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions: [{ evaluator: { type: gt, params: [0] } }]

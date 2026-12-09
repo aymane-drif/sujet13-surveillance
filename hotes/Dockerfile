@@ -22,4 +22,7 @@ RUN useradd -m -s /bin/bash admin && echo 'admin:Admin.2026' | chpasswd
 
 COPY ossec.conf /var/ossec/etc/ossec.conf
 COPY demarrer.sh /demarrer.sh
+# Application métier (lancée seulement sur hote-2)
+COPY appli.py /opt/appli.py
+RUN touch /var/log/dossiers.log
 CMD ["bash", "/demarrer.sh"]

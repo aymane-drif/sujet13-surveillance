@@ -93,6 +93,8 @@ services:
   hote-2:
     build: ./hotes
     hostname: hote-2
+    environment:
+      - APPLI=oui
     networks: [reseau-hotes]
     depends_on: [wazuh-manager]
 
