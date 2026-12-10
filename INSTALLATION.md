@@ -124,6 +124,9 @@ Pour le rendre définitif :
 4. Dans PowerShell, tapez : `wsl --shutdown`
 5. Relancez Docker Desktop.
 
+Ce réglage définitif marche seulement si Docker Desktop utilise WSL 2.
+Sinon, ce n'est pas grave : le script refait le réglage à chaque lancement.
+
 **« Les agents ne sont pas tous actifs »**
 Attendez une minute, puis relancez `installer-et-demarrer.bat`. Il garde ce qui existe déjà.
 

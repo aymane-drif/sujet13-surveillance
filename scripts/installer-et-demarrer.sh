@@ -20,16 +20,33 @@ ok "curl est présent."
 
 # ---------------------------------------------------------------- 2
 etape "2/8 Réglage de vm.max_map_count (mémoire de l'indexeur)"
-valeur=$(wsl -d docker-desktop sysctl -n vm.max_map_count 2>/dev/null | tr -d '\r' || true)
-[ -n "$valeur" ] || erreur "Impossible de lire vm.max_map_count dans WSL." \
-  "Vérifiez que Docker Desktop utilise WSL 2 (Paramètres > General > Use the WSL 2 based engine)."
+# On passe par un conteneur privilégié : il voit le noyau de la machine
+# virtuelle de Docker, quel que soit le moteur (WSL 2 ou Hyper-V).
+docker pull -q alpine:3.20 >/dev/null 2>&1 \
+  || erreur "Impossible de télécharger l'image alpine:3.20." "Vérifiez la connexion Internet, puis relancez le script."
+lire_max_map_count() {
+  docker run --rm --privileged alpine:3.20 sysctl -n vm.max_map_count 2>/dev/null | tr -d '\r'
+}
+# Une valeur lue n'est utilisée que si c'est un nombre.
+verifier_nombre() {
+  case "$1" in
+    ''|*[!0-9]*) erreur "Impossible de lire vm.max_map_count (valeur lue : « $1 »)." \
+                   "Vérifiez que Docker Desktop est démarré, puis relancez le script." ;;
+  esac
+}
+valeur=$(lire_max_map_count || true)
+verifier_nombre "$valeur"
 if [ "$valeur" -ge 262144 ]; then
   ok "vm.max_map_count = $valeur"
 else
   info "Valeur actuelle : $valeur. Il faut 262144. Réglage en cours..."
-  wsl -d docker-desktop sysctl -w vm.max_map_count=262144 >/dev/null \
+  docker run --rm --privileged alpine:3.20 sysctl -w vm.max_map_count=262144 >/dev/null 2>&1 \
     || erreur "Impossible de régler vm.max_map_count." "Suivez la section vm.max_map_count de INSTALLATION.md."
-  ok "vm.max_map_count = 262144"
+  valeur=$(lire_max_map_count || true)
+  verifier_nombre "$valeur"
+  [ "$valeur" -ge 262144 ] || erreur "vm.max_map_count vaut encore $valeur après le réglage." \
+    "Suivez la section vm.max_map_count de INSTALLATION.md."
+  ok "vm.max_map_count = $valeur"
   info "ATTENTION : ce réglage est perdu au redémarrage du PC."
   info "Le script le refera à chaque lancement. Solution définitive : voir INSTALLATION.md."
 fi
