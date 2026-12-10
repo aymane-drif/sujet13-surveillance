@@ -157,6 +157,9 @@ attendre "l'indexeur accepte le mot de passe de .env (jusqu'à 5 min)" 300 \
 
 info "Démarrage des autres conteneurs..."
 docker compose up -d
+# Le manager copie config/manager/ seulement à son démarrage :
+# on le redémarre pour qu'il prenne toujours nos derniers fichiers.
+docker compose restart wazuh-manager
 attendre "la console Wazuh (jusqu'à 5 min)" 300 curl -skf https://localhost:8443 \
   || erreur "La console Wazuh ne répond pas." "Regardez ses messages : docker compose logs wazuh-dashboard"
 attendre "Grafana (jusqu'à 3 min)" 180 curl -sf http://localhost:3000/api/health \
@@ -164,8 +167,12 @@ attendre "Grafana (jusqu'à 3 min)" 180 curl -sf http://localhost:3000/api/healt
 
 # ---------------------------------------------------------------- 8
 etape "8/8 Vérification finale"
+# On demande à chaque agent s'il est connecté. La liste du manager ne suffit
+# pas : elle montre encore « Active » un ancien agent pendant quelques minutes.
 trois_agents_actifs() {
-  [ "$(docker compose exec -T wazuh-manager /var/ossec/bin/agent_control -l | grep -c ', Active$')" -eq 3 ]
+  for h in hote-1 hote-2 attaquant; do
+    docker compose exec -T "$h" grep -q "^status='connected'" /var/ossec/var/run/wazuh-agentd.state || return 1
+  done
 }
 attendre "les 3 agents sont actifs (jusqu'à 3 min)" 180 trois_agents_actifs \
   || erreur "Les agents ne sont pas tous actifs." "Regardez : docker compose logs hote-1 hote-2 attaquant"

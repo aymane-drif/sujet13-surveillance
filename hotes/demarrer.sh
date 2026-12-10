@@ -1,6 +1,8 @@
 #!/bin/bash
 # Démarre les services de l'hôte, puis l'agent Wazuh.
 
+# Après un redémarrage de Docker, l'ancien fichier pid reste et bloque rsyslogd.
+rm -f /run/rsyslogd.pid
 rsyslogd
 /usr/sbin/sshd
 if [ "$APPLI" = "oui" ]; then
