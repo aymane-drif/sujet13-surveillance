@@ -157,9 +157,9 @@ attendre "l'indexeur accepte le mot de passe de .env (jusqu'à 5 min)" 300 \
 
 info "Démarrage des autres conteneurs..."
 docker compose up -d
-# Le manager copie config/manager/ seulement à son démarrage :
-# on le redémarre pour qu'il prenne toujours nos derniers fichiers.
-docker compose restart wazuh-manager
+# Le manager et Grafana lisent nos fichiers de config seulement à leur démarrage :
+# on les redémarre pour qu'ils prennent toujours nos derniers fichiers.
+docker compose restart wazuh-manager grafana
 attendre "la console Wazuh (jusqu'à 5 min)" 300 curl -skf https://localhost:8443 \
   || erreur "La console Wazuh ne répond pas." "Regardez ses messages : docker compose logs wazuh-dashboard"
 attendre "Grafana (jusqu'à 3 min)" 180 curl -sf http://localhost:3000/api/health \
