@@ -69,11 +69,14 @@ Suivez les étapes dans l'ordre.
 5. Dans les 5 minutes qui suivent, la règle d'alerte Grafana est en état « Firing » :
    Menu > Alerting > Alert rules.
 
-## 6. Régénérer le rapport et la présentation
+## 6. Compléter le rapport et la présentation
 
-1. Modifiez `sources/rapport.md` ou `sources/presentation.md`.
-2. Double-cliquez sur `generer-les-documents.bat`.
-3. Ce que vous devez voir : `rapport.docx créé.` puis `presentation.pptx créé.`
+1. Ouvrez `rapport.docx` dans Word.
+2. Remplacez `[Nom 1]` et `[Nom 2]` par vos noms. Enregistrez.
+3. Ouvrez `presentation.pptx` dans PowerPoint.
+4. Remplacez `[Nom 1]` et `[Nom 2]` sur la première diapositive. Enregistrez.
+5. Le texte à dire est dans les notes de chaque diapositive.
+   Pour les voir pendant l'oral : Diaporama > Mode Présentateur.
 
 ## 7. Tout remettre à zéro
 
@@ -96,7 +99,7 @@ Suivez les étapes dans l'ordre.
    ```
 
 3. Vérifiez sur GitHub que `.env` et le dossier `certs/` n'apparaissent pas.
-4. Remplacez `[lien du dépôt]` dans `sources/rapport.md`, puis régénérez les documents.
+4. Dans `rapport.docx`, remplacez `[lien du dépôt]` par l'adresse du dépôt. Enregistrez, puis envoyez le fichier sur GitHub.
 
 ## En cas de problème
 

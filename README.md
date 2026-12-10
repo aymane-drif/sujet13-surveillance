@@ -52,8 +52,7 @@ Les preuves sont dans [preuves/](preuves/).
 | `scenarios/` | les trois attaques |
 | `scripts/` | les scripts lancés par les fichiers `.bat` |
 | `preuves/` | transcriptions et captures d'écran des tests |
-| `sources/` | le rapport et la présentation en markdown |
-| `rapport.docx`, `presentation.pptx` | les documents rendus |
+| `rapport.docx`, `presentation.pptx` | le rapport et la présentation |
 | `architecture.svg` | le schéma d'architecture (`architecture.png` en est l'export) |
 
 Les fichiers secrets (`.env`, `certs/`, `internal_users.yml`) sont générés par le script d'installation.
