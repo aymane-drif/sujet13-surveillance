@@ -1,6 +1,42 @@
 # Point de contact : les alertes Grafana partent par courriel.
-# L'adresse du destinataire vient de .env (ALERTE_DESTINATAIRE).
+# L'adresse du destinataire vient de config/courriel.env (ALERTE_DESTINATAIRE).
 apiVersion: 1
+
+# Modèles du courriel : un objet et un texte lisibles,
+# qui disent quel incident, sur quelle machine, et quoi faire.
+templates:
+  - orgId: 1
+    name: courriel
+    template: |
+      {{ define "courriel.objet" -}}
+      {{ if gt (len .Alerts.Firing) 1 -}}
+      [ALERTE] {{ len .Alerts.Firing }} incidents de sécurité détectés
+      {{- else if .Alerts.Firing -}}
+      [ALERTE] {{ with index .Alerts.Firing 0 }}{{ index .Labels "rule.description" }} (machine {{ index .Labels "agent.name" }}){{ end }}
+      {{- else -}}
+      [RÉSOLU] Fin de l'incident : plus d'alerte depuis 5 minutes
+      {{- end }}
+      {{- end }}
+
+      {{ define "courriel.texte" -}}
+      {{ if .Alerts.Firing -}}
+      Wazuh a détecté {{ len .Alerts.Firing }} incident(s) de sécurité.
+      {{ range .Alerts.Firing }}
+      Incident : {{ index .Labels "rule.description" }}
+      Machine : {{ index .Labels "agent.name" }}
+      Alertes Wazuh (5 dernières minutes) : {{ .Values.B }}
+      {{ end }}
+      Que faire : ouvrir la console Wazuh (https://localhost:8443), menu Threat Hunting, et lire les alertes de cette machine.
+      {{ end -}}
+      {{ if .Alerts.Resolved -}}
+      Incident(s) terminé(s) : plus aucune alerte depuis 5 minutes.
+      {{ range .Alerts.Resolved }}
+      Incident : {{ index .Labels "rule.description" }}
+      Machine : {{ index .Labels "agent.name" }}
+      {{ end }}
+      {{- end }}
+      {{- end }}
+
 contactPoints:
   - orgId: 1
     name: Courriel
@@ -10,7 +46,8 @@ contactPoints:
         settings:
           addresses: ${ALERTE_DESTINATAIRE}
           singleEmail: true
-          subject: "Sujet 13 : incident de sécurité détecté"
+          subject: '{{ template "courriel.objet" . }}'
+          message: '{{ template "courriel.texte" . }}'
 
 # Toutes les alertes vont vers ce point de contact.
 policies:

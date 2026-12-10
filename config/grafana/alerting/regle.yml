@@ -16,7 +16,10 @@ groups:
         annotations:
           summary: Wazuh a détecté un incident de sécurité. Voir la console Wazuh.
         data:
-          # A : nombre d'alertes de niveau >= 10 sur les 5 dernières minutes
+          # A : nombre d'alertes de niveau >= 10 sur les 5 dernières minutes,
+          # par machine (agent.name) et par type d'incident (rule.description).
+          # Chaque couple machine + incident devient une alerte à part,
+          # et le courriel peut dire quoi et où.
           - refId: A
             datasourceUid: wazuh
             relativeTimeRange: { from: 300, to: 0 }
@@ -26,7 +29,10 @@ groups:
               queryType: lucene
               timeField: timestamp
               metrics: [{ id: "1", type: count }]
-              bucketAggs: [{ id: "2", type: date_histogram, field: timestamp, settings: { interval: "1m" } }]
+              bucketAggs:
+                - { id: "3", type: terms, field: agent.name, settings: { size: "10", min_doc_count: "1", order: desc, orderBy: _count } }
+                - { id: "4", type: terms, field: rule.description, settings: { size: "10", min_doc_count: "1", order: desc, orderBy: _count } }
+                - { id: "2", type: date_histogram, field: timestamp, settings: { interval: "1m" } }
           # B : somme sur la période
           - refId: B
             datasourceUid: __expr__

@@ -2,3 +2,6 @@
 .env
 certs/
 config/indexer/internal_users.yml
+
+# Fichiers temporaires de Word
+~$*
