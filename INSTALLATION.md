@@ -68,17 +68,36 @@ Suivez les étapes dans l'ordre.
 4. Les preuves sont dans le dossier `preuves/`.
 5. Dans les 5 minutes qui suivent, la règle d'alerte Grafana est en état « Firing » :
    Menu > Alerting > Alert rules.
+6. Si le courriel est réglé (section 6), un courriel « Sujet 13 : incident de sécurité détecté »
+   arrive dans la boîte du destinataire.
 
-## 6. Compléter le rapport et la présentation
+## 6. Alertes par courriel
 
-1. Ouvrez `rapport.docx` dans Word.
-2. Remplacez `[Nom 1]` et `[Nom 2]` par vos noms. Enregistrez.
-3. Ouvrez `presentation.pptx` dans PowerPoint.
-4. Remplacez `[Nom 1]` et `[Nom 2]` sur la première diapositive. Enregistrez.
-5. Le texte à dire est dans les notes de chaque diapositive.
+Grafana envoie un courriel quand sa règle d'alerte passe en « Firing ».
+Les réglages sont dans `config/courriel.env`.
+
+1. Ouvrez `config/courriel.env` avec le Bloc-notes.
+2. Remplissez `GF_SMTP_USER`, `GF_SMTP_PASSWORD` et `GF_SMTP_FROM_ADDRESS`.
+3. Remplacez l'adresse de `ALERTE_DESTINATAIRE` par la boîte qui reçoit les alertes.
+4. Écrivez les valeurs sans guillemets et sans espace autour du signe `=`.
+5. Enregistrez, puis relancez `installer-et-demarrer.bat`.
+   Il doit afficher : `Courriel des alertes : réglé dans config/courriel.env.`
+
+Si le fichier n'est pas rempli, tout le reste marche. Seul le courriel ne part pas.
+
+**Attention :** ce fichier est publié sur GitHub avec le dépôt.
+Utilisez un compte de courriel temporaire.
+Après la soutenance : videz le fichier, poussez, puis changez le mot de passe du compte.
+
+## 7. Compléter le rapport et la présentation
+
+1. Après les tests, faites une capture du courriel reçu.
+2. Ouvrez `rapport.docx` dans Word.
+3. Remplacez la ligne rouge `[Insérer ici la capture du courriel reçu]` par cette capture. Enregistrez.
+4. Le texte à dire est dans les notes de chaque diapositive de `presentation.pptx`.
    Pour les voir pendant l'oral : Diaporama > Mode Présentateur.
 
-## 7. Tout remettre à zéro
+## 8. Tout remettre à zéro
 
 1. Double-cliquez sur `tout-reinitialiser.bat`.
 2. Appuyez sur Entrée pour confirmer.
@@ -86,7 +105,7 @@ Suivez les étapes dans l'ordre.
    Le dossier `preuves/` et les documents sont gardés.
 4. Pour repartir : double-cliquez sur `installer-et-demarrer.bat`.
 
-## 8. Publier sur GitHub
+## 9. Publier sur GitHub
 
 À faire une seule fois, par un des deux étudiants.
 
@@ -99,7 +118,6 @@ Suivez les étapes dans l'ordre.
    ```
 
 3. Vérifiez sur GitHub que `.env` et le dossier `certs/` n'apparaissent pas.
-4. Dans `rapport.docx`, remplacez `[lien du dépôt]` par l'adresse du dépôt. Enregistrez, puis envoyez le fichier sur GitHub.
 
 ## En cas de problème
 

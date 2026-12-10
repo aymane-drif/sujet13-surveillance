@@ -74,6 +74,8 @@ services:
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
       - GF_INSTALL_PLUGINS=grafana-opensearch-datasource
       - INDEXER_PASSWORD=${INDEXER_PASSWORD}
+    # Envoi des alertes par courriel
+    env_file: ./config/courriel.env
     volumes:
       - ./config/grafana:/etc/grafana/provisioning:ro
       - ./certs/root-ca.pem:/etc/grafana/root-ca.pem:ro

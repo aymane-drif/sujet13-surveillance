@@ -68,6 +68,13 @@ else
   ok ".env créé avec 4 mots de passe aléatoires."
 fi
 charger_env
+# Courriel des alertes : réglé dans config/courriel.env (lu par Grafana).
+if grep -q '^GF_SMTP_PASSWORD=.' config/courriel.env && ! grep -q '@example.com' config/courriel.env; then
+  ok "Courriel des alertes : réglé dans config/courriel.env."
+else
+  info "ATTENTION : config/courriel.env n'est pas rempli. Les alertes ne partiront pas par courriel."
+  info "Le reste fonctionne. Pour le courriel : voir INSTALLATION.md, section « Alertes par courriel »."
+fi
 
 # ---------------------------------------------------------------- 4
 etape "4/8 Certificats TLS (openssl)"

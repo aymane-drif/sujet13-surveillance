@@ -45,7 +45,13 @@ attendre() {
 # Charge les mots de passe de .env dans le script.
 charger_env() {
   [ -f .env ] || erreur "Le fichier .env est absent." "Lancez d'abord installer-et-demarrer.bat."
-  set -a
-  source .env
-  set +a
+  # Lecture ligne par ligne, sans "source" : un mot de passe peut contenir
+  # des caractères spéciaux pour bash (; $ & ...).
+  local cle valeur
+  while IFS='=' read -r cle valeur || [ -n "$cle" ]; do
+    case "$cle" in
+      ''|\#*) continue ;;
+    esac
+    export "$cle=${valeur%$'\r'}"
+  done < .env
 }

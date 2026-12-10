@@ -18,7 +18,7 @@ Sept conteneurs :
 - `wazuh-manager` reçoit les journaux et applique les règles.
 - `wazuh-indexer` stocke les alertes.
 - `wazuh-dashboard` est la console Wazuh.
-- `grafana` affiche le tableau de bord et porte la règle d'alerte.
+- `grafana` affiche le tableau de bord, porte la règle d'alerte et envoie le courriel.
 - `hote-1` est un hôte surveillé, cible SSH.
 - `hote-2` est un hôte surveillé, avec une application de dossiers clients.
 - `attaquant` lance les trois scénarios.
@@ -48,6 +48,8 @@ Les preuves sont dans [preuves/](preuves/).
 | `docker-compose.yml` | les 7 conteneurs et les 2 réseaux |
 | `config/` | configuration de l'indexeur, du manager, de la console et de Grafana |
 | `config/manager/decoders/`, `config/manager/rules/` | notre décodeur et nos deux règles |
+| `config/courriel.env` | réglages du courriel des alertes (compte temporaire) |
+| `sequence-detection.svg` | diagramme de séquence de la détection (scénario 2) |
 | `hotes/` | image des hôtes : agent Wazuh, SSH, application |
 | `scenarios/` | les trois attaques |
 | `scripts/` | les scripts lancés par les fichiers `.bat` |

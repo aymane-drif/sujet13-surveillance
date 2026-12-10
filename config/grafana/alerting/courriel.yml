@@ -1,0 +1,22 @@
+# Point de contact : les alertes Grafana partent par courriel.
+# L'adresse du destinataire vient de .env (ALERTE_DESTINATAIRE).
+apiVersion: 1
+contactPoints:
+  - orgId: 1
+    name: Courriel
+    receivers:
+      - uid: courriel
+        type: email
+        settings:
+          addresses: ${ALERTE_DESTINATAIRE}
+          singleEmail: true
+          subject: "Sujet 13 : incident de sécurité détecté"
+
+# Toutes les alertes vont vers ce point de contact.
+policies:
+  - orgId: 1
+    receiver: Courriel
+    group_by: [alertname]
+    group_wait: 10s
+    group_interval: 1m
+    repeat_interval: 4h
