@@ -89,12 +89,10 @@ Si le fichier n'est pas rempli, tout le reste marche. Seul le courriel ne part p
 Utilisez un compte de courriel temporaire.
 Après la soutenance : videz le fichier, poussez, puis changez le mot de passe du compte.
 
-## 7. Compléter le rapport et la présentation
+## 7. Préparer l'oral
 
-1. Après les tests, faites une capture du courriel reçu.
-2. Ouvrez `rapport.docx` dans Word.
-3. Remplacez la ligne rouge `[Insérer ici la capture du courriel reçu]` par cette capture. Enregistrez.
-4. Le texte à dire est dans les notes de chaque diapositive de `presentation.pptx`.
+1. Le rapport et la présentation sont complets. La capture du courriel y est déjà.
+2. Le texte à dire est dans les notes de chaque diapositive de `presentation.pptx`.
    Pour les voir pendant l'oral : Diaporama > Mode Présentateur.
 
 ## 8. Tout remettre à zéro
