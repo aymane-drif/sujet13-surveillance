@@ -1,13 +1,13 @@
 Scénario 3 : un administrateur se trompe 3 fois de mot de passe
-Début : 2026-12-09 01:38:10
+Début : 2026-12-11 19:46:03
 
 --- Attaque, lancée depuis le conteneur attaquant ---
-01:38:13  admin / Admin2026  -> refusé
-01:38:18  admin / admin.2026  -> refusé
-01:38:20  admin / Admin.2025  -> refusé
-01:38:21  admin / Admin.2026  -> connexion réussie
+19:46:06  admin / Admin2026  -> refusé
+19:46:08  admin / admin.2026  -> refusé
+19:46:11  admin / Admin.2025  -> refusé
+19:46:11  admin / Admin.2026  -> connexion réussie
 
-Fin de l'attaque : 2026-12-09 01:38:21
+Fin de l'attaque : 2026-12-11 19:46:11
 
 --- Alertes écrites par Wazuh pendant le scénario (alerts.json) ---
       1 règle 5501 (niveau 3) : PAM: Login session opened.

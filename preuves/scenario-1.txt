@@ -1,21 +1,21 @@
 Scénario 1 : force brute SSH sur hote-1
-Début : 2026-12-09 01:34:50
+Début : 2026-12-11 19:42:46
 
 --- Attaque, lancée depuis le conteneur attaquant ---
-01:34:54  root / 123456  -> refusé
-01:34:56  root / password  -> refusé
-01:34:58  root / admin  -> refusé
-01:35:01  root / root  -> refusé
-01:35:05  root / toor  -> refusé
-01:35:07  root / azerty  -> refusé
-01:35:09  root / qwerty  -> refusé
-01:35:13  root / 111111  -> refusé
-01:35:17  root / letmein  -> refusé
-01:35:20  root / soleil  -> refusé
-01:35:24  root / maroc2026  -> refusé
-01:35:28  root / motdepasse  -> refusé
+19:42:49  root / 123456  -> refusé
+19:42:52  root / password  -> refusé
+19:42:54  root / admin  -> refusé
+19:42:57  root / root  -> refusé
+19:42:59  root / toor  -> refusé
+19:43:02  root / azerty  -> refusé
+19:43:04  root / qwerty  -> refusé
+19:43:07  root / 111111  -> refusé
+19:43:10  root / letmein  -> refusé
+19:43:12  root / soleil  -> refusé
+19:43:15  root / maroc2026  -> refusé
+19:43:17  root / motdepasse  -> refusé
 
-Fin de l'attaque : 2026-12-09 01:35:28
+Fin de l'attaque : 2026-12-11 19:43:17
 
 --- Alertes écrites par Wazuh pendant le scénario (alerts.json) ---
      11 règle 5503 (niveau 5) : PAM: User login failed.
@@ -23,4 +23,4 @@ Fin de l'attaque : 2026-12-09 01:35:28
      11 règle 5760 (niveau 5) : sshd: authentication failed.
       1 règle 5763 (niveau 10) : sshd: brute force trying to get access to the system. Authentication failed.
 
-Résultat : alerte grave reçue 1 s après la fin de l'attaque
+Résultat : alerte grave reçue moins de 1 s après la fin de l'attaque
